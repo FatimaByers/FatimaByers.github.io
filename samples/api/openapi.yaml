@@ -1,0 +1,92 @@
+openapi: 3.0.3
+info:
+  title: Lanternfish Inference API (sample)
+  version: "1.0"
+  description: >
+    A fictional GPU inference API used for documentation samples.
+    Run mock_server.py to call it locally.
+servers:
+  - url: http://localhost:8080
+security:
+  - bearerAuth: []
+paths:
+  /v1/models:
+    get:
+      summary: List models
+      responses:
+        "200":
+          description: The models you can call.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Model" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/completions:
+    post:
+      summary: Create a completion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CompletionRequest" }
+      responses:
+        "200":
+          description: The model's output.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Completion" }
+        "400": { $ref: "#/components/responses/InvalidRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/ModelNotFound" }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Model:
+      type: object
+      properties:
+        id: { type: string, example: lf-small-1 }
+        context_window: { type: integer, example: 4096 }
+        gpu: { type: string, example: L4 }
+    CompletionRequest:
+      type: object
+      required: [model, prompt]
+      properties:
+        model: { type: string, example: lf-small-1 }
+        prompt: { type: string, example: Write a haiku about GPUs }
+        max_tokens: { type: integer, minimum: 1, maximum: 512, default: 64 }
+    Completion:
+      type: object
+      properties:
+        id: { type: string, example: cmpl_d66e779f4785 }
+        model: { type: string }
+        output: { type: string }
+        usage:
+          type: object
+          properties:
+            prompt_tokens: { type: integer }
+            output_tokens: { type: integer }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+  responses:
+    InvalidRequest:
+      description: The body is not valid JSON, the prompt is missing, or max_tokens is out of range.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Unauthorized:
+      description: The API key is missing or wrong.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    ModelNotFound:
+      description: No model has that ID.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}Fatima Byers</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="/">Fatima Byers</a>
+  <nav>
+    <a href="/resume.html">Résumé</a>
+    <a href="/samples/">Writing sample</a>
+    <a href="/ledgerline/Default.htm">Flare sample</a>
+    <a href="/case-studies.html">Case studies</a>
+    <a href="https://github.com/{{ site.github_user }}">GitHub</a>
+  </nav>
+</header>
+<main>
+{{ content }}
+</main>
+<footer>
+  <span>Written in Markdown, reviewed in Git, published with GitHub Pages.</span>
+  <a href="https://github.com/{{ site.github_user }}/{{ site.github_user }}.github.io">View the source</a>
+</footer>
+</body>
+</html>
