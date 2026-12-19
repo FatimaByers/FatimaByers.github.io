@@ -1,0 +1,7 @@
+# Change this one line if your GitHub username changes.
+github_user: fatimabyers
+
+title: Fatima Byers — Senior Technical Writer
+description: Developer and API documentation, docs-as-code, 20+ years.
+markdown: kramdown
+exclude: [README.md, profile-README.md]
