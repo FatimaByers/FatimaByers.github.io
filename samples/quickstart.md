@@ -5,7 +5,7 @@ title: "Quick-start: your first completion"
 
 # Quick-start: your first completion
 
-In this tutorial you'll start the Lanternfish mock server, list the available models, and send your first prompt. It takes about five minutes.
+In this tutorial you'll start the Hamfest mock server, list the available models, and send your first prompt. It takes about five minutes.
 
 **You need:** Python 3.8 or later, and a terminal. Nothing else to install.
 
@@ -25,31 +25,31 @@ python3 mock_server.py
 You should see:
 
 ```text
-Lanternfish mock API running at http://localhost:8080  (Ctrl+C to stop)
+Hamfest mock API running at http://localhost:8080  (Ctrl+C to stop)
 ```
 
 Leave this terminal open. Open a second terminal for the next steps.
 
 ## 3. Save your API key
 
-The mock accepts one key, `lf_demo_key`. Store it in an environment variable so you don't paste it into every command:
+The mock accepts one key, `hamfest_demo_key`. Store it in an environment variable so you don't paste it into every command:
 
 ```bash
-export LF_API_KEY=lf_demo_key
+export HAMFEST_API_KEY=hamfest_demo_key
 ```
 
 ## 4. List the models
 
 ```bash
 curl -s http://localhost:8080/v1/models \
-  -H "Authorization: Bearer $LF_API_KEY"
+  -H "Authorization: Bearer $HAMFEST_API_KEY"
 ```
 
 ```json
 {
   "data": [
-    { "id": "lf-small-1", "context_window": 4096, "gpu": "L4" },
-    { "id": "lf-large-1", "context_window": 32768, "gpu": "H100" }
+    { "id": "hamfest-small-1", "context_window": 4096, "gpu": "L4" },
+    { "id": "hamfest-large-1", "context_window": 32768, "gpu": "H100" }
   ]
 }
 ```
@@ -58,15 +58,15 @@ curl -s http://localhost:8080/v1/models \
 
 ```bash
 curl -s -X POST http://localhost:8080/v1/completions \
-  -H "Authorization: Bearer $LF_API_KEY" \
+  -H "Authorization: Bearer $HAMFEST_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model": "lf-small-1", "prompt": "Write a haiku about GPUs", "max_tokens": 3}'
+  -d '{"model": "hamfest-small-1", "prompt": "Write a haiku about GPUs", "max_tokens": 3}'
 ```
 
 ```json
 {
   "id": "cmpl_d66e779f4785",
-  "model": "lf-small-1",
+  "model": "hamfest-small-1",
   "output": "Echo: Write a",
   "usage": { "prompt_tokens": 5, "output_tokens": 3 }
 }

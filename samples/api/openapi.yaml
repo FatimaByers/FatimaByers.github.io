@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Lanternfish Inference API (sample)
+  title: Hamfest Inference API (sample)
   version: "1.0"
   description: >
     A fictional GPU inference API used for documentation samples.
@@ -51,14 +51,14 @@ components:
     Model:
       type: object
       properties:
-        id: { type: string, example: lf-small-1 }
+        id: { type: string, example: hamfest-small-1 }
         context_window: { type: integer, example: 4096 }
         gpu: { type: string, example: L4 }
     CompletionRequest:
       type: object
       required: [model, prompt]
       properties:
-        model: { type: string, example: lf-small-1 }
+        model: { type: string, example: hamfest-small-1 }
         prompt: { type: string, example: Write a haiku about GPUs }
         max_tokens: { type: integer, minimum: 1, maximum: 512, default: 64 }
     Completion:

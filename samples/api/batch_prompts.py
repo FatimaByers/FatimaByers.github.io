@@ -1,12 +1,12 @@
-"""Send every line of prompts.txt to the Lanternfish API and save the results."""
+"""Send every line of prompts.txt to the Hamfest API and save the results."""
 import json
 import os
 import urllib.error
 import urllib.request
 
-API_URL = os.environ.get("LF_API_URL", "http://localhost:8080")
-API_KEY = os.environ["LF_API_KEY"]
-MODEL = "lf-small-1"
+API_URL = os.environ.get("HAMFEST_API_URL", "http://localhost:8080")
+API_KEY = os.environ["HAMFEST_API_KEY"]
+MODEL = "hamfest-small-1"
 
 with open("prompts.txt", encoding="utf-8") as f:
     prompts = [line.strip() for line in f if line.strip()]

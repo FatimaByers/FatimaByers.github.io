@@ -5,11 +5,11 @@ title: What happens when you call a model
 
 # What happens when you call a model
 
-*Inference* is the work a trained model does when it answers a request. Training builds the model once, slowly, on huge amounts of data. Inference runs it again on every request, and it has to be fast. Lanternfish exists to do that second job well.
+*Inference* is the work a trained model does when it answers a request. Training builds the model once, slowly, on huge amounts of data. Inference runs it again on every request, and it has to be fast. Hamfest exists to do that second job well.
 
 ## Why it runs on GPUs
 
-A language model is mostly large tables of numbers. Producing each token means multiplying your input through those tables, billions of times over. A GPU does thousands of these small calculations at the same moment, which is why the same model answers in seconds on a GPU and minutes on a CPU. That's also why each Lanternfish model lists a `gpu`: a bigger model needs a GPU with more memory to hold it.
+A language model is mostly large tables of numbers. Producing each token means multiplying your input through those tables, billions of times over. A GPU does thousands of these small calculations at the same moment, which is why the same model answers in seconds on a GPU and minutes on a CPU. That's also why each Hamfest model lists a `gpu`: a bigger model needs a GPU with more memory to hold it.
 
 ## What a token is
 
@@ -23,7 +23,7 @@ Models don't read words; they read *tokens*, pieces of text that are often a wor
 
 ## Small model or large model?
 
-| | `lf-small-1` | `lf-large-1` |
+| | `hamfest-small-1` | `hamfest-large-1` |
 |---|---|---|
 | Context window | 4,096 tokens | 32,768 tokens |
 | Runs on | L4 | H100 |

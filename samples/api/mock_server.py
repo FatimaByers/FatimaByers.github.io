@@ -1,4 +1,4 @@
-"""Lanternfish Inference API: a local mock for the documentation samples.
+"""Hamfest Inference API: a local mock for the documentation samples.
 
 Run it with:  python3 mock_server.py
 It listens on http://localhost:8080 and uses only the Python standard library.
@@ -7,12 +7,12 @@ import json
 import uuid
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-API_KEY = "lf_demo_key"
+API_KEY = "hamfest_demo_key"
 PORT = 8080
 
 MODELS = [
-    {"id": "lf-small-1", "context_window": 4096, "gpu": "L4"},
-    {"id": "lf-large-1", "context_window": 32768, "gpu": "H100"},
+    {"id": "hamfest-small-1", "context_window": 4096, "gpu": "L4"},
+    {"id": "hamfest-large-1", "context_window": 32768, "gpu": "H100"},
 ]
 MODEL_IDS = {m["id"] for m in MODELS}
 
@@ -85,5 +85,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"Lanternfish mock API running at http://localhost:{PORT}  (Ctrl+C to stop)")
+    print(f"Hamfest mock API running at http://localhost:{PORT}  (Ctrl+C to stop)")
     HTTPServer(("", PORT), Handler).serve_forever()

@@ -12,7 +12,7 @@ Base URL: `http://localhost:8080` · Format: JSON · Source of truth: [`openapi.
 Send your key in the `Authorization` header on every request:
 
 ```text
-Authorization: Bearer lf_demo_key
+Authorization: Bearer hamfest_demo_key
 ```
 
 A missing or wrong key returns `401 unauthorized`.
@@ -63,12 +63,12 @@ Sends a prompt to a model and returns its output.
 Every error has the same shape:
 
 ```json
-{ "error": { "code": "model_not_found", "message": "Model 'lf-huge' does not exist." } }
+{ "error": { "code": "model_not_found", "message": "Model 'hamfest-huge' does not exist." } }
 ```
 
 | Status | `code` | Cause | Fix |
 |---|---|---|---|
 | 400 | `invalid_request` | Body isn't valid JSON, `prompt` is missing or empty, or `max_tokens` is outside 1–512. | Check the request body against the table above. |
-| 401 | `unauthorized` | `Authorization` header is missing or the key is wrong. | Send `Bearer lf_demo_key`. |
+| 401 | `unauthorized` | `Authorization` header is missing or the key is wrong. | Send `Bearer hamfest_demo_key`. |
 | 404 | `model_not_found` | No model has that ID. | Call [List models](#list-models) and use an ID it returns. |
 | 404 | `not_found` | The path or method doesn't exist. | Check for typos in the URL. |

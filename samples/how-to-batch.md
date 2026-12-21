@@ -7,7 +7,7 @@ title: Run a batch of prompts
 
 Use this guide when you have a list of prompts in a text file and want every result saved to one file.
 
-**Before you start:** the mock server is running and `LF_API_KEY` is set. If not, follow the [quick-start](quickstart.html) first.
+**Before you start:** the mock server is running and `HAMFEST_API_KEY` is set. If not, follow the [quick-start](quickstart.html) first.
 
 ## Steps
 
@@ -33,16 +33,16 @@ Use this guide when you have a list of prompts in a text file and want every res
 3. Open `results.jsonl`. Each line is one complete API response:
 
    ```json
-   {"id": "cmpl_4a4f1bdf97b7", "model": "lf-small-1", "output": "Echo: Summarize this ticket", "usage": {"prompt_tokens": 3, "output_tokens": 4}}
+   {"id": "cmpl_4a4f1bdf97b7", "model": "hamfest-small-1", "output": "Echo: Summarize this ticket", "usage": {"prompt_tokens": 3, "output_tokens": 4}}
    ```
 
 ## Change the defaults
 
 | To… | Do this |
 |---|---|
-| Use the larger model | In `batch_prompts.py`, set `MODEL = "lf-large-1"` |
+| Use the larger model | In `batch_prompts.py`, set `MODEL = "hamfest-large-1"` |
 | Allow longer outputs | Change `"max_tokens": 32` to any value from 1 to 512 |
-| Call a server other than localhost | `export LF_API_URL=https://your-host` |
+| Call a server other than localhost | `export HAMFEST_API_URL=https://your-host` |
 
 ## If a prompt fails
 
